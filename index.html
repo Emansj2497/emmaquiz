@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاختبار البعدي — الأعداد النسبية (١–١٠)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-border: #ef4444;
+      --bad-text: #991b1b;
+    }
+
+    body {
+      font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+      background: radial-gradient(circle at top right, #e6f4f1 0%, var(--bg-page) 48%, #eef2ff 100%);
+      color: var(--ink-main);
+      min-height: 100vh;
+    }
+
+    /* حاوية الصيغ الرياضية العربية: تمنع انعكاس إشارة السالب والكسور */
+    .math-expr {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.28rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-variant-numeric: lining-nums;
+      vertical-align: middle;
+    }
+
+    .minus-sign {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #b91c1c;
+      direction: rtl;
+      unicode-bidi: isolate;
+      order: -1; /* يضمن بقاء السالب في أقصى اليمين ضمن RTL */
+      padding-inline-end: 0.08rem;
+    }
+
+    .whole-num {
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    /* حاوية العدد الكسري: الكسر أولًا من اليمين ثم العدد الصحيح إلى يساره في RTL */
+    .mixed-num {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+      direction: rtl;
+      unicode-bidi: isolate;
+      vertical-align: middle;
+    }
+
+    .mixed-num .frac {
+      order: 1;
+      padding: 0 0.08rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .mixed-num .whole {
+      order: 2;
+      font-weight: 700;
+      padding-inline-start: 0.04rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .mixed-num .whole {
+      order: 2;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.08;
+      padding: 0 0.25rem;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .frac .num {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 0.28rem 0.1rem;
+      font-size: 0.9em;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .frac .den {
+      padding: 0.12rem 0.28rem 0;
+      font-size: 0.9em;
+      font-weight: 700;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    .vinculum {
+      display: inline-block;
+      border-top: 2px solid currentColor;
+      padding-top: 0.04rem;
+      line-height: 1.05;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-weight: 700;
+    }
+
+    .option-btn {
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px -10px rgba(15, 118, 110, 0.45);
+    }
+
+    .option-btn.correct {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .option-btn.wrong {
+      background-color: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="py-6 px-3 sm:px-6">
+  <main class="max-w-4xl mx-auto space-y-6">
+    <!-- الترويسة -->
+    <header class="bg-white/95 backdrop-blur border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs sm:text-sm font-bold border border-teal-200/70">
+            <span>تدريب ذاتي فوري</span>
+            <span>•</span>
+            <span>بدون تسجيل دخول أو حفظ درجات</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            الاختبار البعدي — الأعداد النسبية (١–١٠)
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600">
+            اختر الإجابة المناسبة لكل سؤال لتحصل على التغذية الراجعة والشرح مباشرة، ثم اطّلع على نتيجتك النهائية.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-center shrink-0">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-center">
+            <div class="text-xs text-slate-500 font-semibold">التقدّم</div>
+            <div id="progress-text" class="text-lg font-extrabold text-teal-700">٠ / ١٠</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-center">
+            <div class="text-xs text-slate-500 font-semibold">الصحيحة</div>
+            <div id="score-text" class="text-lg font-extrabold text-slate-900">٠</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط التقدم -->
+      <div class="mt-5 w-full h-2.5 bg-slate-100 rounded-full overflow-hidden" aria-hidden="true">
+        <div id="progress-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <!-- حاوية الأسئلة -->
+    <section id="quiz-container" class="space-y-4" aria-label="أسئلة الاختبار البعدي"></section>
+
+    <!-- ملخص النتيجة النهائية -->
+    <section id="summary-card" class="hidden bg-white border-2 border-teal-600/30 rounded-3xl p-6 sm:p-8 shadow-md text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 text-2xl font-extrabold mx-auto">
+        ✓
+      </div>
+      <h2 class="text-2xl font-extrabold text-slate-900">اكتمل الاختبار البعدي</h2>
+      <p id="summary-score" class="text-xl sm:text-2xl font-bold text-teal-700"></p>
+      <p id="summary-message" class="text-slate-600 max-w-xl mx-auto"></p>
+      <div class="pt-2 flex flex-wrap items-center justify-center gap-3 no-print">
+        <button
+          type="button"
+          onclick="retryQuiz()"
+          class="px-6 py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold shadow-sm transition cursor-pointer"
+        >
+          إعادة الاختبار (Retry Quiz)
+        </button>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition cursor-pointer"
+        >
+          طباعة / حفظ كـ PDF
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * دوال مساعدة لبناء الصيغ الرياضية العربية بأمان
+     * مع ضمان بقاء إشارة السالب في مقدمة العدد من جهة اليمين (RTL).
+     */
+    const frac = (num, den) => ({ type: 'frac', num, den });
+    const dec = (text, opts = {}) => ({ type: 'dec', text, ...opts });
+    const mixed = (whole, num, den, neg = false) => ({ type: 'mixed', whole, num, den, neg });
+    const negFrac = (num, den) => ({ type: 'frac', num, den, neg: true });
+    const textPart = (value) => ({ type: 'text', value });
+
+    function renderToken(token) {
+      if (typeof token === 'string') {
+        return `<span class="whole-num">${escapeHtml(token)}</span>`;
+      }
+      if (token.type === 'text') {
+        return `<span>${escapeHtml(token.value)}</span>`;
+      }
+      if (token.type === 'dec') {
+        const minus = token.neg ? `<span class="minus-sign">−</span>` : '';
+        let body = escapeHtml(token.text || '');
+
+        if (token.vinculum) {
+          // ضع الجزء الدوري (مع خط الدوري) قبل الفاصلة العشرية في اتجاه RTL
+          const rawPrefix = String(token.prefix || '');
+          const sepIndex = rawPrefix.indexOf('٫');
+          const wholePart = sepIndex >= 0 ? rawPrefix.slice(0, sepIndex) : rawPrefix;
+          const afterSepPrefix = sepIndex >= 0 ? rawPrefix.slice(sepIndex + 1) : '';
+          const repeatingPart = `<span class="vinculum">${escapeHtml(token.vinculum)}</span>${escapeHtml(afterSepPrefix)}`;
+
+          body = `<span class="math-expr" dir="rtl"><span class="whole-num">${repeatingPart}</span><span class="whole-num">٫</span><span class="whole-num">${escapeHtml(wholePart)}</span></span>`;
+        }
+
+        return `<span class="math-expr">${minus}<span class="whole-num">${body}</span></span>`;
+      }
+      if (token.type === 'frac') {
+        const minus = token.neg ? `<span class="minus-sign">−</span>` : '';
+        return `
+          <span class="math-expr">
+            ${minus}
+            <span class="frac" aria-label="${escapeHtml(token.num)} على ${escapeHtml(token.den)}">
+              <span class="num">${escapeHtml(token.num)}</span>
+              <span class="den">${escapeHtml(token.den)}</span>
+            </span>
+          </span>
+        `;
+      }
+      if (token.type === 'mixed') {
+        const minus = token.neg ? `<span class="minus-sign">−</span>` : '';
+        return `
+          <span class="math-expr">
+            ${minus}
+            <span class="mixed-num" dir="rtl" aria-label="${escapeHtml(token.num)} على ${escapeHtml(token.den)} و ${escapeHtml(token.whole)}">
+              <span class="frac" dir="rtl">
+                <span class="num" dir="rtl">${escapeHtml(token.num)}</span>
+                <span class="den" dir="rtl">${escapeHtml(token.den)}</span>
+              </span>
+              <span class="whole" dir="rtl">${escapeHtml(token.whole)}</span>
+            </span>
+          </span>
+        `;
+      }
+      return '';
+    }
+
+    function renderTokens(tokens) {
+      return tokens.map(renderToken).join(' ');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    function toEasternDigits(n) {
+      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(n).replace(/\d/g, (d) => map[Number(d)]);
+    }
+
+    const QUESTIONS = [
+      {
+        num: 1,
+        orig: 2,
+        prompt: [
+          textPart('أي الكسور العشرية التالية تكافئ الكسر الاعتيادي'),
+          negFrac('٥', '٨'),
+          textPart('؟')
+        ],
+        options: {
+          'أ': [dec('−٠٫٦', { neg: true, text: '٠٫٦' })],
+          'ب': [dec('−٠٫٣٧٥', { neg: true, text: '٠٫٣٧٥' })],
+          'ج': [dec('−٠٫٠٦', { neg: true, text: '٠٫٠٦' })],
+          'د': [dec('−٠٫٦٢٥', { neg: true, text: '٠٫٦٢٥' })]
+        },
+        correct: 'د',
+        explanation: [
+          textPart('نقسم ٥ ÷ ٨ = ٠٫٦٢٥ ومع إشارة السالب تصبح'),
+          dec('', { neg: true, text: '٠٫٦٢٥' }),
+          textPart('.')
+        ]
+      },
+      {
+        num: 2,
+        orig: 3,
+        prompt: [
+          textPart('أي الكسور العشرية التالية تكافئ العدد الكسري'),
+          mixed('٢', '٤', '٢٥', false),
+          textPart('؟')
+        ],
+        options: {
+          'أ': [dec('٢٫١')],
+          'ب': [dec('٢٫١٦')],
+          'ج': [dec('٢٫٤')],
+          'د': [dec('٢٫١٤')]
+        },
+        correct: 'ب',
+        explanation: [
+          textPart('نُبقي العدد الصحيح ٢ كما هو، ثم نُجري قسمة العدد في البسط ÷ العدد في المقام = ناتج القسمة، ثم نضمّ ناتج القسمة إلى ٢ (مع الحفاظ على إشارة السالب إن وُجدت). نُبقي ٢ ثم نحول'),
+          frac('٤', '٢٥'),
+          textPart('= ٠٫١٦ فيصبح ٢٫١٦.')
+        ]
+      },
+      {
+        num: 3,
+        orig: 13,
+        prompt: [
+          textPart('أي الكسور العشرية التالية تكافئ العدد الكسري'),
+          mixed('٧', '١', '٩', false),
+          textPart('؟')
+        ],
+        options: {
+          'أ': [dec('٧٫٩')],
+          'ب': [dec('٧٫١١')],
+          'ج': [dec('٧٫٠١')],
+          'د': [dec('', { prefix: '٧٫', vinculum: '١' })]
+        },
+        correct: 'د',
+        explanation: [
+          textPart('نُبقي العدد الصحيح ٢ كما هو، ثم نُجري قسمة العدد في البسط ÷ العدد في المقام = ناتج القسمة، ثم نضمّ ناتج القسمة إلى ٢ (مع الحفاظ على إشارة السالب إن وُجدت). نُبقي ٧ ونحوّل'),
+          frac('١', '٩'),
+          textPart('='),
+          dec('', { prefix: '٠٫', vinculum: '١' }),
+          textPart('فيصبح'),
+          dec('', { prefix: '٧٫', vinculum: '١' }),
+          textPart('.')
+        ]
+      },
+      {
+        num: 4,
+        orig: 18,
+        prompt: [
+          textPart('أي الكسور العشرية التالية تكافئ الكسر الاعتيادي'),
+          frac('١', '١٥'),
+          textPart('؟')
+        ],
+        options: {
+          'أ': [dec('٠٫٠٦')],
+          'ب': [dec('', { prefix: '٠٫٠', vinculum: '٦' })],
+          'ج': [dec('', { prefix: '٠٫', vinculum: '٠٦' })],
+          'د': [dec('', { prefix: '٠٫', vinculum: '٦' })]
+        },
+        correct: 'ب',
+        explanation: [
+          textPart('بقسمة ١ ÷ ١٥ ينتج'),
+          dec('', { prefix: '٠٫٠', vinculum: '٦' }),
+          textPart('لأن الرقم ٦ فقط هو الدوري بعد الصفر.')
+        ]
+      },
+      {
+        num: 5,
+        orig: 23,
+        prompt: [
+          textPart('أي الكسور الاعتيادية التالية تكافئ ٣٫٣٥ ؟')
+        ],
+        options: {
+          'أ': [mixed('٣', '٥', '٢٠')],
+          'ب': [mixed('٣', '٧', '٢٠')],
+          'ج': [mixed('٣', '٧', '٥٠')],
+          'د': [mixed('٣', '٧', '١٠')]
+        },
+        correct: 'ب',
+        explanation: [
+          textPart('نكتب'),
+          mixed('٣', '٣٥', '١٠٠'),
+          textPart('ثم نبسط بقسمة البسط والمقام على ٥ فيصبح'),
+          mixed('٣', '٧', '٢٠'),
+          textPart('.')
+        ]
+      },
+      {
+        num: 6,
+        orig: 25,
+        prompt: [
+          textPart('أي الكسور الاعتيادية التالية تكافئ'),
+          dec('', { neg: true, prefix: '٠٫', vinculum: '٢٧' }),
+          textPart('؟')
+        ],
+        options: {
+          'أ': [negFrac('٢٧', '١٠٠')],
+          'ب': [negFrac('١٤', '٥٠')],
+          'ج': [negFrac('٣', '١١')],
+          'د': [negFrac('١', '١١')]
+        },
+        correct: 'ج',
+        explanation: [
+          textPart('لأن العدد الدوري هو'),
+          dec('', { neg: true, prefix: '٠٫', vinculum: '٢٧' }),
+          textPart('نكتب'),
+          negFrac('٢٧', '٩٩'),
+          textPart('ثم نبسط بقسمة البسط والمقام على ٩ فيصبح'),
+          negFrac('٣', '١١'),
+          textPart('.')
+        ]
+      },
+      {
+        num: 7,
+        orig: 31,
+        prompt: [
+          textPart('أي الكسور الاعتيادية التالية تكافئ'),
+          dec('', { prefix: '٠٫', vinculum: '١٨' }),
+          textPart('؟')
+        ],
+        options: {
+          'أ': [frac('٢', '١١')],
+          'ب': [frac('١٨', '١٠٠')],
+          'ج': [frac('١', '٥')],
+          'د': [frac('٩', '١١')]
+        },
+        correct: 'أ',
+        explanation: [
+          textPart('نكتب'),
+          frac('١٨', '٩٩'),
+          textPart('ثم نبسط بقسمة البسط والمقام على ٩ فيصبح'),
+          frac('٢', '١١'),
+          textPart('.')
+        ]
+      },
+      {
+        num: 8,
+        orig: 33,
+        prompt: [
+          textPart('أي الكسور الاعتيادية التالية تكافئ'),
+          dec('', { prefix: '٠٫', vinculum: '٧' }),
+          textPart('؟')
+        ],
+        options: {
+          'أ': [frac('٧', '١٠')],
+          'ب': [frac('٧', '١٠٠')],
+          'ج': [frac('٧', '٩')],
+          'د': [frac('٩', '٧')]
+        },
+        correct: 'ج',
+        explanation: [
+          textPart('لأن الرقم ٧ دوري نضعه على ٩ فيكون'),
+          frac('٧', '٩'),
+          textPart('.')
+        ]
+      },
+      {
+        num: 9,
+        orig: 43,
+        prompt: [
+          textPart('إذا كان الكيلومتر الواحد يساوي ٠٫٦٢ ميل تقريبًا، فاكتب هذا الكسر العشري على صورة كسر اعتيادي في أبسط صورة.')
+        ],
+        options: {
+          'أ': [frac('٣١', '١٠٠')],
+          'ب': [frac('٣١', '٢٠')],
+          'ج': [frac('٣١', '٥')],
+          'د': [frac('٣١', '٥٠')]
+        },
+        correct: 'د',
+        explanation: [
+          textPart('نكتب'),
+          frac('٦٢', '١٠٠'),
+          textPart('ثم نبسط بقسمة البسط والمقام على ٢ فيصبح'),
+          frac('٣١', '٥٠'),
+          textPart('.')
+        ]
+      },
+      {
+        num: 10,
+        orig: 46,
+        prompt: [
+          textPart('في مسابقة الرماية أصاب رامٍ الهدف ٧ مرات من ٨ محاولات. أوجد متوسط إصاباته إلى أقرب جزء من مئة.')
+        ],
+        options: {
+          'أ': [dec('٠٫٨٧')],
+          'ب': [dec('٠٫٨٨')],
+          'ج': [dec('٠٫٨')],
+          'د': [dec('٠٫٩')]
+        },
+        correct: 'ب',
+        explanation: [
+          textPart('٧ ÷ ٨ = ٠٫٨٧٥ وبالتقريب إلى أقرب جزء من مئة يصبح ٠٫٨٨.')
+        ]
+      }
+    ];
+
+    let answers = {}; // { [questionNum]: chosenKey }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach((q) => {
+        const chosen = answers[q.num];
+        const isAnswered = Boolean(chosen);
+        const isCorrect = chosen === q.correct;
+
+        const card = document.createElement('article');
+        card.className = 'bg-white border border-slate-200/90 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4';
+        card.id = `q-card-${q.num}`;
+
+        const optionButtonsHtml = Object.entries(q.options)
+          .map(([key, tokens]) => {
+            let stateClass = 'border-slate-200 bg-slate-50/70 text-slate-900';
+            if (isAnswered) {
+              if (key === q.correct) {
+                stateClass = 'correct';
+              } else if (key === chosen && chosen !== q.correct) {
+                stateClass = 'wrong';
+              } else {
+                stateClass = 'border-slate-200 bg-white opacity-70 text-slate-700';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                ${isAnswered ? 'disabled' : ''}
+                onclick="selectAnswer(${q.num}, '${key}')"
+                class="option-btn w-full flex items-center gap-3 text-right px-4 py-3.5 rounded-2xl border-2 font-semibold ${stateClass} ${isAnswered ? 'cursor-default' : 'cursor-pointer'}"
+              >
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-white border border-slate-300 text-sm font-extrabold shrink-0">
+                  ${key}
+                </span>
+                <span class="flex flex-wrap items-center gap-1.5 text-base sm:text-lg">
+                  ${renderTokens(tokens)}
+                </span>
+              </button>
+            `;
+          })
+          .join('');
+
+        const feedbackHtml = isAnswered
+          ? `
+            <div class="rounded-2xl p-4 border ${
+              isCorrect
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                : 'bg-rose-50 border-rose-200 text-rose-950'
+            } space-y-1.5">
+              <div class="font-extrabold text-sm sm:text-base">
+                ${isCorrect ? 'إجابة صحيحة ✓' : `إجابة غير صحيحة — الإجابة الصحيحة هي (${q.correct})`}
+              </div>
+              <p class="text-sm sm:text-base leading-relaxed flex flex-wrap items-center gap-1.5">
+                <span class="font-bold">الشرح:</span>
+                ${renderTokens(q.explanation)}
+              </p>
+            </div>
+          `
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-teal-700">
+                السؤال ${toEasternDigits(q.num)}
+                <span class="text-slate-400 font-semibold">(الأصل في الملف: ${toEasternDigits(q.orig)})</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed flex flex-wrap items-center gap-1.5">
+                ${renderTokens(q.prompt)}
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${optionButtonsHtml}
+          </div>
+
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateHud();
+    }
+
+    function selectAnswer(qNum, chosenKey) {
+      if (answers[qNum]) return;
+      answers[qNum] = chosenKey;
+      renderQuiz();
+    }
+
+    function updateHud() {
+      const answeredCount = Object.keys(answers).length;
+      const correctCount = QUESTIONS.reduce(
+        (sum, q) => sum + (answers[q.num] === q.correct ? 1 : 0),
+        0
+      );
+
+      document.getElementById('progress-text').textContent =
+        `${toEasternDigits(answeredCount)} / ${toEasternDigits(QUESTIONS.length)}`;
+      document.getElementById('score-text').textContent = toEasternDigits(correctCount);
+      document.getElementById('progress-bar').style.width =
+        `${(answeredCount / QUESTIONS.length) * 100}%`;
+
+      const summaryCard = document.getElementById('summary-card');
+      if (answeredCount === QUESTIONS.length) {
+        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+        document.getElementById('summary-score').textContent =
+          `النتيجة النهائية: ${toEasternDigits(correctCount)} من ${toEasternDigits(QUESTIONS.length)} (${toEasternDigits(pct)}٪)`;
+
+        let msg = 'عمل ممتاز! إتقان واضح لتحويل الأعداد النسبية والكسور العشرية الدورية.';
+        if (correctCount < 6) {
+          msg = 'بداية جيدة! راجع الشروحات أسفل الأسئلة التي أخطأت فيها ثم أعد المحاولة.';
+        } else if (correctCount < 9) {
+          msg = 'أداء جيد جدًا! بقي القليل للوصول إلى الدرجة الكاملة.';
+        }
+        document.getElementById('summary-message').textContent = msg;
+        summaryCard.classList.remove('hidden');
+      } else {
+        summaryCard.classList.add('hidden');
+      }
+    }
+
+    function retryQuiz() {
+      answers = {};
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
