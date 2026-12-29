@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الاختبار البعدي — الأعداد النسبية (١–١٠)</title>
+  <title>الاختبار البعدي — الدرس الثاني: مقارنة الأعداد النسبية وترتيبها (Emma Math)</title>
+  <!-- تحميل Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- تحميل خط Cairo من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #f4f7fb;
@@ -25,18 +27,18 @@
     }
 
     body {
-      font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+      font-family: 'Cairo', sans-serif;
       background: radial-gradient(circle at top right, #e6f4f1 0%, var(--bg-page) 48%, #eef2ff 100%);
       color: var(--ink-main);
       min-height: 100vh;
     }
 
-    /* حاوية الصيغ الرياضية العربية: تمنع انعكاس إشارة السالب والكسور */
+    /* حاوية الصيغ الرياضية العربية: تضمن عدم انعكاس إشارة السالب والكسور */
     .math-expr {
       display: inline-flex;
       flex-direction: row;
       align-items: center;
-      gap: 0.28rem;
+      gap: 0.25rem;
       direction: rtl;
       unicode-bidi: isolate;
       font-variant-numeric: lining-nums;
@@ -51,8 +53,8 @@
       color: #b91c1c;
       direction: rtl;
       unicode-bidi: isolate;
-      order: -1; /* يضمن بقاء السالب في أقصى اليمين ضمن RTL */
-      padding-inline-end: 0.08rem;
+      order: -1; /* إبقاء السالب في أقصى اليمين ضمن RTL */
+      padding-inline-end: 0.06rem;
     }
 
     .whole-num {
@@ -60,7 +62,8 @@
       direction: rtl;
       unicode-bidi: isolate;
     }
-    /* حاوية العدد الكسري: الكسر أولًا من اليمين ثم العدد الصحيح إلى يساره في RTL */
+
+    /* حاوية العدد الكسري: الكسر أولًا من اليمين ثم العدد الصحيح إلى يساره */
     .mixed-num {
       display: inline-flex;
       flex-direction: row;
@@ -74,25 +77,15 @@
     .mixed-num .frac {
       order: 1;
       padding: 0 0.08rem;
-      direction: rtl;
-      unicode-bidi: isolate;
     }
 
     .mixed-num .whole {
       order: 2;
       font-weight: 700;
       padding-inline-start: 0.04rem;
-      direction: rtl;
-      unicode-bidi: isolate;
     }
 
-    .mixed-num .whole {
-      order: 2;
-      font-weight: 700;
-      direction: rtl;
-      unicode-bidi: isolate;
-    }
-
+    /* تصميم الكسر: بسط فوق مقام بخط أفقي */
     .frac {
       display: inline-flex;
       flex-direction: column;
@@ -106,29 +99,41 @@
 
     .frac .num {
       border-bottom: 1.8px solid currentColor;
-      padding: 0 0.28rem 0.1rem;
+      padding: 0 0.26rem 0.1rem;
       font-size: 0.9em;
       font-weight: 700;
-      direction: rtl;
-      unicode-bidi: isolate;
     }
 
     .frac .den {
-      padding: 0.12rem 0.28rem 0;
+      padding: 0.1rem 0.26rem 0;
       font-size: 0.9em;
       font-weight: 700;
-      direction: rtl;
-      unicode-bidi: isolate;
     }
 
+    /* خط الدوري فوق الرقم المتكرر */
     .vinculum {
       display: inline-block;
       border-top: 2px solid currentColor;
       padding-top: 0.04rem;
       line-height: 1.05;
-      direction: rtl;
-      unicode-bidi: isolate;
       font-weight: 700;
+    }
+
+    /* دائرة المقارنة */
+    .comp-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 9999px;
+      border: 2px solid #94a3b8;
+      background-color: #f1f5f9;
+      color: #334155;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin: 0 0.35rem;
+      vertical-align: middle;
     }
 
     .option-btn {
@@ -156,32 +161,33 @@
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; }
+      article { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
     }
   </style>
 </head>
 <body class="py-6 px-3 sm:px-6">
   <main class="max-w-4xl mx-auto space-y-6">
-    <!-- الترويسة -->
+    <!-- الترويسة العلوية -->
     <header class="bg-white/95 backdrop-blur border border-slate-200/80 rounded-3xl p-5 sm:p-7 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div class="space-y-1.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 text-teal-800 text-xs sm:text-sm font-bold border border-teal-200/70">
-            <span>تدريب ذاتي فوري</span>
+            <span>Emma Math</span>
             <span>•</span>
-            <span>بدون تسجيل دخول أو حفظ درجات</span>
+            <span>اختبار تفاعلي شامل (١٨ سؤالًا)</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            الاختبار البعدي — الأعداد النسبية (١–١٠)
+            الاختبار البعدي — الدرس الثاني: مقارنة الأعداد النسبية وترتيبها
           </h1>
           <p class="text-sm sm:text-base text-slate-600">
-            اختر الإجابة المناسبة لكل سؤال لتحصل على التغذية الراجعة والشرح مباشرة، ثم اطّلع على نتيجتك النهائية.
+            اختر الإجابة المناسبة لكل سؤال لتحصل على التغذية الراجعة والشرح فورًا، ثم اطّلع على نتيجتك النهائية.
           </p>
         </div>
 
         <div class="flex items-center gap-3 self-start sm:self-center shrink-0">
           <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-center">
             <div class="text-xs text-slate-500 font-semibold">التقدّم</div>
-            <div id="progress-text" class="text-lg font-extrabold text-teal-700">٠ / ١٠</div>
+            <div id="progress-text" class="text-lg font-extrabold text-teal-700">٠ / ١٨</div>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-center">
             <div class="text-xs text-slate-500 font-semibold">الصحيحة</div>
@@ -196,10 +202,21 @@
       </div>
     </header>
 
-    <!-- حاوية الأسئلة -->
+    <!-- حاوية الأسئلة الـ 18 -->
     <section id="quiz-container" class="space-y-4" aria-label="أسئلة الاختبار البعدي"></section>
 
-    <!-- ملخص النتيجة النهائية -->
+    <!-- زر عرض النتيجة اليدوي قبل الإجابة على كل الأسئلة (اختياري) -->
+    <div id="finish-btn-wrap" class="text-center no-print">
+      <button
+        type="button"
+        onclick="showSummary(true)"
+        class="px-7 py-3 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-bold shadow-sm transition cursor-pointer"
+      >
+        إنهاء وعرض النتيجة
+      </button>
+    </div>
+
+    <!-- بطاقة النتيجة النهائية -->
     <section id="summary-card" class="hidden bg-white border-2 border-teal-600/30 rounded-3xl p-6 sm:p-8 shadow-md text-center space-y-4">
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 text-2xl font-extrabold mx-auto">
         ✓
@@ -227,15 +244,27 @@
   </main>
 
   <script>
-    /**
-     * دوال مساعدة لبناء الصيغ الرياضية العربية بأمان
-     * مع ضمان بقاء إشارة السالب في مقدمة العدد من جهة اليمين (RTL).
-     */
-    const frac = (num, den) => ({ type: 'frac', num, den });
-    const dec = (text, opts = {}) => ({ type: 'dec', text, ...opts });
-    const mixed = (whole, num, den, neg = false) => ({ type: 'mixed', whole, num, den, neg });
+    // دوال مساعدة لبناء الصيغ الرياضية العربية
+    const frac = (num, den, neg = false) => ({ type: 'frac', num, den, neg });
     const negFrac = (num, den) => ({ type: 'frac', num, den, neg: true });
+    const mixed = (whole, num, den, neg = false) => ({ type: 'mixed', whole, num, den, neg });
+    const dec = (text, opts = {}) => ({ type: 'dec', text, ...opts });
     const textPart = (value) => ({ type: 'text', value });
+    const circle = () => ({ type: 'circle' });
+    const sep = () => ({ type: 'text', value: '،' });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    function toEasternDigits(n) {
+      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(n).replace(/\d/g, (d) => map[Number(d)]);
+    }
 
     function renderToken(token) {
       if (typeof token === 'string') {
@@ -244,21 +273,21 @@
       if (token.type === 'text') {
         return `<span>${escapeHtml(token.value)}</span>`;
       }
+      if (token.type === 'circle') {
+        return `<span class="comp-circle" aria-label="فراغ للمقارنة">○</span>`;
+      }
       if (token.type === 'dec') {
         const minus = token.neg ? `<span class="minus-sign">−</span>` : '';
         let body = escapeHtml(token.text || '');
 
         if (token.vinculum) {
-          // ضع الجزء الدوري (مع خط الدوري) قبل الفاصلة العشرية في اتجاه RTL
           const rawPrefix = String(token.prefix || '');
           const sepIndex = rawPrefix.indexOf('٫');
           const wholePart = sepIndex >= 0 ? rawPrefix.slice(0, sepIndex) : rawPrefix;
           const afterSepPrefix = sepIndex >= 0 ? rawPrefix.slice(sepIndex + 1) : '';
           const repeatingPart = `<span class="vinculum">${escapeHtml(token.vinculum)}</span>${escapeHtml(afterSepPrefix)}`;
-
           body = `<span class="math-expr" dir="rtl"><span class="whole-num">${repeatingPart}</span><span class="whole-num">٫</span><span class="whole-num">${escapeHtml(wholePart)}</span></span>`;
         }
-
         return `<span class="math-expr">${minus}<span class="whole-num">${body}</span></span>`;
       }
       if (token.type === 'frac') {
@@ -278,7 +307,7 @@
         return `
           <span class="math-expr">
             ${minus}
-            <span class="mixed-num" dir="rtl" aria-label="${escapeHtml(token.num)} على ${escapeHtml(token.den)} و ${escapeHtml(token.whole)}">
+            <span class="mixed-num" dir="rtl">
               <span class="frac" dir="rtl">
                 <span class="num" dir="rtl">${escapeHtml(token.num)}</span>
                 <span class="den" dir="rtl">${escapeHtml(token.den)}</span>
@@ -295,239 +324,190 @@
       return tokens.map(renderToken).join(' ');
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;');
-    }
-
-    function toEasternDigits(n) {
-      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-      return String(n).replace(/\d/g, (d) => map[Number(d)]);
-    }
-
+    // بيانات الأسئلة الـ 18 كاملة
     const QUESTIONS = [
       {
         num: 1,
-        orig: 2,
-        prompt: [
-          textPart('أي الكسور العشرية التالية تكافئ الكسر الاعتيادي'),
-          negFrac('٥', '٨'),
-          textPart('؟')
-        ],
-        options: {
-          'أ': [dec('−٠٫٦', { neg: true, text: '٠٫٦' })],
-          'ب': [dec('−٠٫٣٧٥', { neg: true, text: '٠٫٣٧٥' })],
-          'ج': [dec('−٠٫٠٦', { neg: true, text: '٠٫٠٦' })],
-          'د': [dec('−٠٫٦٢٥', { neg: true, text: '٠٫٦٢٥' })]
-        },
-        correct: 'د',
-        explanation: [
-          textPart('نقسم ٥ ÷ ٨ = ٠٫٦٢٥ ومع إشارة السالب تصبح'),
-          dec('', { neg: true, text: '٠٫٦٢٥' }),
-          textPart('.')
-        ]
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), negFrac('١', '٥'), circle(), negFrac('٢', '٩')],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'أ',
+        explanation: [textPart('عند التحويل إلى كسور عشرية نجد أن'), dec('', { neg: true, text: '٠٫٢' }), textPart('و'), dec('', { neg: true, prefix: '٠٫', vinculum: '٢' }), textPart('، وبما أن'), dec('', { neg: true, text: '٠٫٢' }), textPart('أقرب إلى الصفر فإن الإشارة الصحيحة هي (>).')]
       },
       {
         num: 2,
-        orig: 3,
-        prompt: [
-          textPart('أي الكسور العشرية التالية تكافئ العدد الكسري'),
-          mixed('٢', '٤', '٢٥', false),
-          textPart('؟')
-        ],
-        options: {
-          'أ': [dec('٢٫١')],
-          'ب': [dec('٢٫١٦')],
-          'ج': [dec('٢٫٤')],
-          'د': [dec('٢٫١٤')]
-        },
-        correct: 'ب',
-        explanation: [
-          textPart('نُبقي العدد الصحيح ٢ كما هو، ثم نُجري قسمة العدد في البسط ÷ العدد في المقام = ناتج القسمة، ثم نضمّ ناتج القسمة إلى ٢ (مع الحفاظ على إشارة السالب إن وُجدت). نُبقي ٢ ثم نحول'),
-          frac('٤', '٢٥'),
-          textPart('= ٠٫١٦ فيصبح ٢٫١٦.')
-        ]
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), frac('٥', '١١'), circle(), frac('١', '٣')],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'أ',
+        explanation: [textPart('بتوحيد المقامات إلى ٣٣:'), frac('٥', '١١'), textPart('='), frac('١٥', '٣٣'), textPart('و'), frac('١', '٣'), textPart('='), frac('١١', '٣٣'), textPart('، وبما أن ١٥ > ١١ فإن الإشارة الصحيحة هي (>).')]
       },
       {
         num: 3,
-        orig: 13,
-        prompt: [
-          textPart('أي الكسور العشرية التالية تكافئ العدد الكسري'),
-          mixed('٧', '١', '٩', false),
-          textPart('؟')
-        ],
-        options: {
-          'أ': [dec('٧٫٩')],
-          'ب': [dec('٧٫١١')],
-          'ج': [dec('٧٫٠١')],
-          'د': [dec('', { prefix: '٧٫', vinculum: '١' })]
-        },
-        correct: 'د',
-        explanation: [
-          textPart('نُبقي العدد الصحيح ٢ كما هو، ثم نُجري قسمة العدد في البسط ÷ العدد في المقام = ناتج القسمة، ثم نضمّ ناتج القسمة إلى ٢ (مع الحفاظ على إشارة السالب إن وُجدت). نُبقي ٧ ونحوّل'),
-          frac('١', '٩'),
-          textPart('='),
-          dec('', { prefix: '٠٫', vinculum: '١' }),
-          textPart('فيصبح'),
-          dec('', { prefix: '٧٫', vinculum: '١' }),
-          textPart('.')
-        ]
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), mixed('٧', '٥', '٨'), circle(), mixed('٧', '٢', '٣')],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'ج',
+        explanation: [textPart('العدد الصحيح متساوٍ (٧). بمقارنة الكسرين:'), frac('٥', '٨'), textPart('= ٠٫٦٢٥ بينما'), frac('٢', '٣'), textPart('='), dec('', { prefix: '٠٫', vinculum: '٦' }), textPart('، إذن الإشارة الصحيحة هي (<).')]
       },
       {
         num: 4,
-        orig: 18,
-        prompt: [
-          textPart('أي الكسور العشرية التالية تكافئ الكسر الاعتيادي'),
-          frac('١', '١٥'),
-          textPart('؟')
-        ],
-        options: {
-          'أ': [dec('٠٫٠٦')],
-          'ب': [dec('', { prefix: '٠٫٠', vinculum: '٦' })],
-          'ج': [dec('', { prefix: '٠٫', vinculum: '٠٦' })],
-          'د': [dec('', { prefix: '٠٫', vinculum: '٦' })]
-        },
-        correct: 'ب',
-        explanation: [
-          textPart('بقسمة ١ ÷ ١٥ ينتج'),
-          dec('', { prefix: '٠٫٠', vinculum: '٦' }),
-          textPart('لأن الرقم ٦ فقط هو الدوري بعد الصفر.')
-        ]
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), mixed('١', '٥', '١٨', true), circle(), mixed('١', '١', '٤', true)],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'ج',
+        explanation: [textPart('بتحويل الكسرين إلى عشري:'), mixed('١', '٥', '١٨', true), textPart('≈ −١٫٢٧٨ و'), mixed('١', '١', '٤', true), textPart('= −١٫٢٥. لأن −١٫٢٧٨ أبعد عن الصفر فهي الأصغر (<).')]
       },
       {
         num: 5,
-        orig: 23,
-        prompt: [
-          textPart('أي الكسور الاعتيادية التالية تكافئ ٣٫٣٥ ؟')
-        ],
-        options: {
-          'أ': [mixed('٣', '٥', '٢٠')],
-          'ب': [mixed('٣', '٧', '٢٠')],
-          'ج': [mixed('٣', '٧', '٥٠')],
-          'د': [mixed('٣', '٧', '١٠')]
-        },
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), dec('', { prefix: '٧٫', vinculum: '٦' }), circle(), mixed('٧', '٢', '٣')],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
         correct: 'ب',
-        explanation: [
-          textPart('نكتب'),
-          mixed('٣', '٣٥', '١٠٠'),
-          textPart('ثم نبسط بقسمة البسط والمقام على ٥ فيصبح'),
-          mixed('٣', '٧', '٢٠'),
-          textPart('.')
-        ]
+        explanation: [textPart('الكسر'), frac('٢', '٣'), textPart('يكافئ الكسر العشري الدوري'), dec('', { prefix: '٠٫', vinculum: '٦' }), textPart('، وبالتالي فإن العددين متساويان (=).')]
       },
       {
         num: 6,
-        orig: 25,
-        prompt: [
-          textPart('أي الكسور الاعتيادية التالية تكافئ'),
-          dec('', { neg: true, prefix: '٠٫', vinculum: '٢٧' }),
-          textPart('؟')
-        ],
-        options: {
-          'أ': [negFrac('٢٧', '١٠٠')],
-          'ب': [negFrac('١٤', '٥٠')],
-          'ج': [negFrac('٣', '١١')],
-          'د': [negFrac('١', '١١')]
-        },
-        correct: 'ج',
-        explanation: [
-          textPart('لأن العدد الدوري هو'),
-          dec('', { neg: true, prefix: '٠٫', vinculum: '٢٧' }),
-          textPart('نكتب'),
-          negFrac('٢٧', '٩٩'),
-          textPart('ثم نبسط بقسمة البسط والمقام على ٩ فيصبح'),
-          negFrac('٣', '١١'),
-          textPart('.')
-        ]
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), mixed('٢', '٨', '٢١', true), circle(), mixed('٢', '٤', '٧', true)],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'أ',
+        explanation: [textPart('بتوحيد المقامات إلى ٢١:'), mixed('٢', '٤', '٧', true), textPart('='), mixed('٢', '١٢', '٢١', true), textPart('. وبما أن −٢ و ٨/٢١ أقرب إلى الصفر فهي الأكبر (>).')]
       },
       {
         num: 7,
-        orig: 31,
-        prompt: [
-          textPart('أي الكسور الاعتيادية التالية تكافئ'),
-          dec('', { prefix: '٠٫', vinculum: '١٨' }),
-          textPart('؟')
-        ],
-        options: {
-          'أ': [frac('٢', '١١')],
-          'ب': [frac('١٨', '١٠٠')],
-          'ج': [frac('١', '٥')],
-          'د': [frac('٩', '١١')]
-        },
-        correct: 'أ',
-        explanation: [
-          textPart('نكتب'),
-          frac('١٨', '٩٩'),
-          textPart('ثم نبسط بقسمة البسط والمقام على ٩ فيصبح'),
-          frac('٢', '١١'),
-          textPart('.')
-        ]
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), negFrac('٣', '٧'), circle(), negFrac('٥', '١٣')],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'ج',
+        explanation: [textPart('بتوحيد المقامات إلى ٩١:'), negFrac('٣', '٧'), textPart('='), negFrac('٣٩', '٩١'), textPart('و'), negFrac('٥', '١٣'), textPart('='), negFrac('٣٥', '٩١'), textPart('. وبما أن −٣٩/٩١ أصغر من −٣٥/٩١ فالإشارة هي (<).')]
       },
       {
         num: 8,
-        orig: 33,
-        prompt: [
-          textPart('أي الكسور الاعتيادية التالية تكافئ'),
-          dec('', { prefix: '٠٫', vinculum: '٧' }),
-          textPart('؟')
-        ],
-        options: {
-          'أ': [frac('٧', '١٠')],
-          'ب': [frac('٧', '١٠٠')],
-          'ج': [frac('٧', '٩')],
-          'د': [frac('٩', '٧')]
-        },
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), dec('٨٫٧٩'), circle(), mixed('٨', '٤', '٥')],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
         correct: 'ج',
-        explanation: [
-          textPart('لأن الرقم ٧ دوري نضعه على ٩ فيكون'),
-          frac('٧', '٩'),
-          textPart('.')
-        ]
+        explanation: [textPart('العدد'), mixed('٨', '٤', '٥'), textPart('= ٨٫٨٠، وبمقارنة ٨٫٧٩ مع ٨٫٨٠ نجد أن ٨٫٧٩ < ٨٫٨٠.')]
       },
       {
         num: 9,
-        orig: 43,
-        prompt: [
-          textPart('إذا كان الكيلومتر الواحد يساوي ٠٫٦٢ ميل تقريبًا، فاكتب هذا الكسر العشري على صورة كسر اعتيادي في أبسط صورة.')
-        ],
-        options: {
-          'أ': [frac('٣١', '١٠٠')],
-          'ب': [frac('٣١', '٢٠')],
-          'ج': [frac('٣١', '٥')],
-          'د': [frac('٣١', '٥٠')]
-        },
-        correct: 'د',
-        explanation: [
-          textPart('نكتب'),
-          frac('٦٢', '١٠٠'),
-          textPart('ثم نبسط بقسمة البسط والمقام على ٢ فيصبح'),
-          frac('٣١', '٥٠'),
-          textPart('.')
-        ]
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), dec('', { neg: true, text: '٠٫٦' }), circle(), dec('', { neg: true, text: '٠٫٠٦' })],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'ج',
+        explanation: [textPart('في الأعداد السالبة، العدد الأقرب إلى الصفر هو الأكبر. −٠٫٦ أبعد عن الصفر من −٠٫٠٦، إذن الإشارة هي (<).')]
       },
       {
         num: 10,
-        orig: 46,
-        prompt: [
-          textPart('في مسابقة الرماية أصاب رامٍ الهدف ٧ مرات من ٨ محاولات. أوجد متوسط إصاباته إلى أقرب جزء من مئة.')
-        ],
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), dec('', { prefix: '٠٫', vinculum: '٥' }), circle(), dec('٠٫٥١')],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'أ',
+        explanation: [textPart('الكسر العشري الدوري'), dec('', { prefix: '٠٫', vinculum: '٥' }), textPart('= ٠٫٥٥٥... وهو أكبر من ٠٫٥١.')]
+      },
+      {
+        num: 11,
+        tag: 'مقارنة',
+        prompt: [textPart('ضع إشارة > أو < أو = في ○ لتكون الجملة صحيحة:'), dec('', { neg: true, text: '٠٫٨' }), circle(), dec('', { neg: true, prefix: '٠٫', vinculum: '٨' })],
+        options: { 'أ': [textPart('>')], 'ب': [textPart('=')], 'ج': [textPart('<')] },
+        correct: 'أ',
+        explanation: [textPart('−٠٫٨ = −٠٫٨٠٠... بينما'), dec('', { neg: true, prefix: '٠٫', vinculum: '٨' }), textPart('= −٠٫٨٨٨...، ولأن −٠٫٨٠٠... أقرب إلى الصفر فإنها الأكبر (>).')]
+      },
+      {
+        num: 12,
+        tag: 'ترتيب',
+        prompt: [textPart('أي الأعداد التالية مرتبة من الأصغر إلى الأكبر؟')],
         options: {
-          'أ': [dec('٠٫٨٧')],
-          'ب': [dec('٠٫٨٨')],
-          'ج': [dec('٠٫٨')],
-          'د': [dec('٠٫٩')]
+          'أ': [dec('', { prefix: '٢٫', vinculum: '٨' }), sep(), mixed('٢', '٤', '٥'), sep(), mixed('٢', '٣', '٤'), sep(), dec('٢٫٩')],
+          'ب': [dec('٢٫٩'), sep(), dec('', { prefix: '٢٫', vinculum: '٨' }), sep(), mixed('٢', '٤', '٥'), sep(), mixed('٢', '٣', '٤')],
+          'ج': [mixed('٢', '٣', '٤'), sep(), mixed('٢', '٤', '٥'), sep(), dec('', { prefix: '٢٫', vinculum: '٨' }), sep(), dec('٢٫٩')],
+          'د': [mixed('٢', '٣', '٤'), sep(), dec('', { prefix: '٢٫', vinculum: '٨' }), sep(), mixed('٢', '٤', '٥'), sep(), dec('٢٫٩')]
+        },
+        correct: 'ج',
+        explanation: [textPart('بالتحويل إلى عشري: ٢ و ٣/٤ = ٢٫٧٥، ٢ و ٤/٥ = ٢٫٨٠، ٢٫٨ دوري = ٢٫٨٨٨...، ٢٫٩ = ٢٫٩٠.')]
+      },
+      {
+        num: 13,
+        tag: 'ترتيب',
+        prompt: [textPart('أي الأعداد التالية مرتبة من الأصغر إلى الأكبر؟')],
+        options: {
+          'أ': [mixed('٣', '١', '٢', true), sep(), mixed('٣', '٣', '٥', true), sep(), dec('', { neg: true, prefix: '٣٫', vinculum: '٦' }), sep(), dec('', { neg: true, text: '٣٫٧' })],
+          'ب': [dec('', { neg: true, text: '٣٫٧' }), sep(), mixed('٣', '٣', '٥', true), sep(), dec('', { neg: true, prefix: '٣٫', vinculum: '٦' }), sep(), mixed('٣', '١', '٢', true)],
+          'ج': [dec('', { neg: true, text: '٣٫٧' }), sep(), dec('', { neg: true, prefix: '٣٫', vinculum: '٦' }), sep(), mixed('٣', '٣', '٥', true), sep(), mixed('٣', '١', '٢', true)],
+          'د': [dec('', { neg: true, prefix: '٣٫', vinculum: '٦' }), sep(), dec('', { neg: true, text: '٣٫٧' }), sep(), mixed('٣', '٣', '٥', true), sep(), mixed('٣', '١', '٢', true)]
+        },
+        correct: 'ج',
+        explanation: [textPart('بالتحويل إلى عشري: −٣٫٧٠ < −٣٫٦٦٦... < −٣٫٦٠ < −٣٫٥٠.')]
+      },
+      {
+        num: 14,
+        tag: 'تفكير عليا',
+        prompt: [textPart('أيّ من الكسور الآتية محصور بين'), negFrac('٥', '٨'), textPart('و'), negFrac('١', '٢'), textPart('؟')],
+        options: {
+          'أ': [negFrac('٣', '٤')],
+          'ب': [negFrac('٥', '٩')],
+          'ج': [negFrac('٣', '٧')],
+          'د': [negFrac('١', '٣')]
         },
         correct: 'ب',
-        explanation: [
-          textPart('٧ ÷ ٨ = ٠٫٨٧٥ وبالتقريب إلى أقرب جزء من مئة يصبح ٠٫٨٨.')
-        ]
+        explanation: [textPart('−٥/٨ = −٠٫٦٢٥ و −١/٢ = −٠٫٥، والكسر −٥/٩ = −٠٫٥٥٥... هو الوحيد المحصور بينهما.')]
+      },
+      {
+        num: 15,
+        tag: 'تمييز',
+        prompt: [textPart('أي الأعداد التالية يختلف عن البقية؟')],
+        options: {
+          'أ': [dec('٠٫٤')],
+          'ب': [frac('٤', '١٠٠')],
+          'ج': [frac('٢', '٥')],
+          'د': [textPart('٤٠٪')]
+        },
+        correct: 'ب',
+        explanation: [textPart('الكسر'), frac('٤', '١٠٠'), textPart('= ٠٫٠٤، بينما الأعداد الثلاثة الأخرى (٠٫٤، ٢/٥، ٤٠٪) متساوية وتكافئ ٠٫٤.')]
+      },
+      {
+        num: 16,
+        tag: 'اكتشف الخطأ',
+        prompt: [textPart('قالت نورة إن'), dec('', { neg: true, text: '٠٫٨' }), textPart('أكبر من'), dec('', { neg: true, text: '٠٫٥' }), textPart('لأن ٨ أكبر من ٥. ما التصحيح المناسب؟')],
+        options: {
+          'أ': [textPart('−٠٫٥ أكبر لأنه أقرب إلى الصفر')],
+          'ب': [textPart('العددان متساويان لأنهما سالبان')],
+          'ج': [textPart('−٠٫٨ أكبر لأنه أبعد عن الصفر')],
+          'د': [textPart('لا يمكن مقارنة الأعداد السالبة')]
+        },
+        correct: 'أ',
+        explanation: [textPart('في الأعداد السالبة كلما اقترب العدد من الصفر زادت قيمته، لذلك −٠٫٥ > −٠٫٨.')]
+      },
+      {
+        num: 17,
+        tag: 'تراكمي — الدرس ١',
+        prompt: [textPart('أي الكسور العشرية التالية تكافئ'), mixed('١', '١', '٦'), textPart('؟')],
+        options: {
+          'أ': [dec('١٫١٦')],
+          'ب': [dec('', { prefix: '١٫١', vinculum: '٦' })],
+          'ج': [dec('', { prefix: '١٫٠', vinculum: '٦' })],
+          'د': [dec('', { prefix: '١٫', vinculum: '١٦' })]
+        },
+        correct: 'ب',
+        explanation: [textPart('بقسمة ١ ÷ ٦ = ٠٫١٦٦٦... (الرقم ٦ فقط هو المتكرر)، لذا فإن'), mixed('١', '١', '٦'), textPart('='), dec('', { prefix: '١٫١', vinculum: '٦' }), textPart('.')]
+      },
+      {
+        num: 18,
+        tag: 'تراكمي — الدرس ١',
+        prompt: [textPart('أي الكسور الاعتيادية التالية تكافئ'), dec('', { prefix: '٠٫', vinculum: '٤٥' }), textPart('؟')],
+        options: {
+          'أ': [frac('٥', '٩')],
+          'ب': [frac('٥', '١١')],
+          'ج': [frac('٩', '٢٠')],
+          'د': [frac('٩', '١١')]
+        },
+        correct: 'ب',
+        explanation: [textPart('الكسر العشري الدوري'), dec('', { prefix: '٠٫', vinculum: '٤٥' }), textPart('يساوي'), frac('٤٥', '٩٩'), textPart('، وبالتبسيط (بقسمة البسط والمقام على ٩) يصبح'), frac('٥', '١١'), textPart('.')]
       }
     ];
 
-    let answers = {}; // { [questionNum]: chosenKey }
+    let answers = {}; // تخزين إجابات الطالبة لمنع تغييرها
 
     function renderQuiz() {
       const container = document.getElementById('quiz-container');
@@ -591,12 +571,16 @@
           `
           : '';
 
+        const tagColor = q.tag.includes('تراكمي')
+          ? 'bg-amber-50 text-amber-800 border-amber-200'
+          : 'bg-teal-50 text-teal-800 border-teal-200';
+
         card.innerHTML = `
           <div class="flex items-start justify-between gap-3">
-            <div class="space-y-1">
-              <div class="text-xs font-bold text-teal-700">
-                السؤال ${toEasternDigits(q.num)}
-                <span class="text-slate-400 font-semibold">(الأصل في الملف: ${toEasternDigits(q.orig)})</span>
+            <div class="space-y-1.5 w-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-teal-700">السؤال ${toEasternDigits(q.num)} من ${toEasternDigits(QUESTIONS.length)}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${tagColor}">${escapeHtml(q.tag)}</span>
               </div>
               <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed flex flex-wrap items-center gap-1.5">
                 ${renderTokens(q.prompt)}
@@ -618,7 +602,7 @@
     }
 
     function selectAnswer(qNum, chosenKey) {
-      if (answers[qNum]) return;
+      if (answers[qNum]) return; // منع إعادة تغيير الإجابة
       answers[qNum] = chosenKey;
       renderQuiz();
     }
@@ -636,31 +620,44 @@
       document.getElementById('progress-bar').style.width =
         `${(answeredCount / QUESTIONS.length) * 100}%`;
 
-      const summaryCard = document.getElementById('summary-card');
       if (answeredCount === QUESTIONS.length) {
-        const pct = Math.round((correctCount / QUESTIONS.length) * 100);
-        document.getElementById('summary-score').textContent =
-          `النتيجة النهائية: ${toEasternDigits(correctCount)} من ${toEasternDigits(QUESTIONS.length)} (${toEasternDigits(pct)}٪)`;
+        showSummary(false);
+      }
+    }
 
-        let msg = 'عمل ممتاز! إتقان واضح لتحويل الأعداد النسبية والكسور العشرية الدورية.';
-        if (correctCount < 6) {
-          msg = 'بداية جيدة! راجع الشروحات أسفل الأسئلة التي أخطأت فيها ثم أعد المحاولة.';
-        } else if (correctCount < 9) {
-          msg = 'أداء جيد جدًا! بقي القليل للوصول إلى الدرجة الكاملة.';
-        }
-        document.getElementById('summary-message').textContent = msg;
-        summaryCard.classList.remove('hidden');
-      } else {
-        summaryCard.classList.add('hidden');
+    function showSummary(scrollIntoView = false) {
+      const correctCount = QUESTIONS.reduce(
+        (sum, q) => sum + (answers[q.num] === q.correct ? 1 : 0),
+        0
+      );
+      const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+      const summaryCard = document.getElementById('summary-card');
+
+      document.getElementById('summary-score').textContent =
+        `النتيجة النهائية: ${toEasternDigits(correctCount)} من ${toEasternDigits(QUESTIONS.length)} (${toEasternDigits(pct)}٪)`;
+
+      let msg = 'عمل رائع ومميز! إتقان ممتاز لمقارنة الأعداد النسبية وترتيبها.';
+      if (pct < 60) {
+        msg = 'بداية جيدة! راجع الشروحات أسفل الأسئلة التي أخطأت فيها ثم أعد المحاولة.';
+      } else if (pct < 90) {
+        msg = 'أداء جيد جدًا! بقي القليل للوصول إلى الدرجة الكاملة.';
+      }
+      document.getElementById('summary-message').textContent = msg;
+      summaryCard.classList.remove('hidden');
+
+      if (scrollIntoView) {
+        summaryCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
 
     function retryQuiz() {
       answers = {};
+      document.getElementById('summary-card').classList.add('hidden');
       renderQuiz();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // تشغيل الاختبار عند تحميل الصفحة
     renderQuiz();
   </script>
 </body>
